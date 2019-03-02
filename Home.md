@@ -2,26 +2,27 @@
 
 [[About Me]]
 
-This project provieds a Fluent-style interface to Micorosft Dynamics CRM using the Microsoft.Xrm.Sdk web interface.
-
+This project provides a Fluent-style interface to Micorosft Dynamics CRM using the Microsoft.Xrm.Sdk web interface.
 
 This project arose from the frustrations of writing code that worked with the existing SDK interface and then dealing with various issues that arose from this: -
 
-1) A programming model where we have to specify the names of the attributes we want to retreive, and then having to check that they have actually been retrieved (and weren't null) and dealing with the issues and potential errors around this. 
+1) A programming model where we have to specify the names of the attributes we want to retreive, and then having to check that they have actually been retrieved (and are not null) and dealing with the issues and potential errors around this. 
 Having to specify the attribute name in one or more places means we have the same information in multiple places, leading to mismatches and errors.
-Also all of the boilerplate code around retrieving attributes and then checking for null is very standard (but frustratingly error prone) The aim was to elimitate this code, so removing a common soure of error in CRM programming
+On top of this all of the boilerplate code around retrieving attributes and then checking for null is very standard (but frustratingly error prone) The aim was to elimitate this code, so removing a common soure of error in CRM programming
    
-2) The issues around "phantom" updates to CRM attributes, where poorly written client updates an attribute to the same value and writes it back 
-   to the server. This raises issues with clutter in the audit log, but more importantly can lead to workflows and plugins running even when there
-   has been no change to an attribute.
+2) The issues around what I call "phantom" updates to CRM attributes, where poorly written client updates an attribute with its existing value and writes it back to the CRM server.  
+This raises issues with clutter in the audit log, but more importantly can lead to workflows and plugins running even when there has been no change to an attribute. (Plugins and worflows run on "update" to an attribute, which does not necessarily mean that the attribute has"changed". A subtle point that is not always understood by every CRM developer)
 
-3) Writing for the CRM SDK interface produces very "noisy" code. Another aim was to take advantage generics and a Fluent-style interface to produce code that is easy to write and easy to read.
+3) Writing for the CRM SDK interface produces very "noisy" code with a lot of fairly standard error prone boilerplate. So another aim was to take advantage generics and a Fluent-style interface to produce code that is easy to write and easy to read.
 
-4) Try to avoid the "retreive of death" where a developer gives up trying to track which attributes they need and just pulls the whole entity back - just in case they have forgotten to include a field they might need.
+4) I wanted to try to discourage what I call the "retreive of death" where a developer gives up trying to track which attributes they actually need and just pulls all the columns back - just in case they have forgotten to include a field they might need.  
+On large entities this can mean literally hundreds of attributes being read unnecessarily, with a predictable effect on your CRM server.
 
-5) Any interface has to be easily extended to cover the multiple different entity types found in a CRM installation.
+5) I wanted to design a library that could be easily extended to cover the multiple different custom entity types found in a CRM installation.
 
-6) Have you ever been asaked to return a phone number from CRM, and the requirement says use the work number, or if that is missing use the mobile number. Oh and lets throw in the home number just in case the first two are missing? I had that problem, so FluentCRM can help there too.
+6) An other problem I was trying to address - have you ever been asaked to return a phone number from CRM, and the requirement says use the work number, or if that is missing use the mobile number. Oh and lets throw in the home number just in case the first two are missing? I had that problem, so FluentCRM can help there too.
+
+7) Then I started thinking about how to do joins...
 
 A taste of Fluent: -
 

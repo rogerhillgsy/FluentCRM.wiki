@@ -3,4 +3,4 @@ I've been working in the IT industry for over 30 years, with 15-20 years of expe
 
 I Currently work as an IT Contractor in London, specialising in Dynamics CRM.
 
-You can find my resume here on Linkedin : [Roger Hill](hhttps://www.linkedin.com/in/roger-hill-consulting)
+You can find my resume here on Linkedin : [Roger Hill](https://www.linkedin.com/in/roger-hill-consulting)

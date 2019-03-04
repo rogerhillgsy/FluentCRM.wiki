@@ -5,7 +5,7 @@ First a quick discussion of what is involved in fetching data from CRM, and more
 If you are reading this, you should be aware that there are two options when writing code for the CRM .Net SDK - early and Late binding.
 While the two approaches are different, they have their pros and cons, and present similar issues.
 
-Lets look at a late binding example of fetching an attribute from an account - we are trying to find which of several phone numbers might be 
+Lets look at a late binding example of fetching an attribute from an account - we are trying to find which of several phone numbers might be available (because your users are never consistent about which phone number field they put data into, are they?)
 
 ```C#
     var telno = string.Empty;
@@ -31,7 +31,7 @@ Lets look at a late binding example of fetching an attribute from an account - w
 
 A few points about this: -
 
-0) We probably want a using() around this - but we have enought clutter already for one chunk of code.
+0) We probably want a using() around this - but we have enought clutter already for one chunk of code. :-\
 
 1) Right at the start we have to decide which columns we want to retrieve, and we have to make sure we include all the attributes we might want to use later.  
 If we make any mistakes then we either end up throwing an exception, or not doing what we expect.
@@ -39,14 +39,15 @@ If we make any mistakes then we either end up throwing an exception, or not doin
 2) Check that we actually have returned something.
 
 3) Check to see if the result set contains the attribute we are looking for, and that it is not null.  
-Better make sure that there are no typos in the attribute name, and that we are being consisten we our attribute names.  
+Better make sure that there are no typos in the attribute name, and that we are being consistent with our attribute names.  
 Of course we could use a string constant - more clutter!
 
-4) Extract the value we are looking for. Again, better make sure that we are being consistent with out attribute names.
+4) Extract the value we are looking for. Again, better make sure that we are being consistent with our attribute names.
 
 Now we are in a position to actually do something with our telephone number.
+
 Did you spot the "deliberate" mistake here? 
-Look at where we extract "telephone2" value. We've made a typo in the attribute name. We won't even find out there's a problem will we run this against and account that has a telephone2 value, but not a telephone1.
+Look at where we extract "telephone2" value. We've made a typo in the attribute name. We won't even find out there's a problem until we run this against an account that has a telephone2 value, but not a telephone1.
 
 ##FluentCRM approcah.
 

@@ -72,7 +72,7 @@ FluentPortalUser.PortalUser(userid, CRMObjectSingleton.ztCRM.Service)
 	.Join<FluentAccount>(c =>
 		c.Join<FluentApplication>(a =>
 			a.Join<FluentAnnotation>(
-				an => an.WeakExtract((Guid noteId) => permittedImageIds.Add(noteId), "annotationid"))))
+				an => an.UseAttribute((Guid noteId) => permittedImageIds.Add(noteId), "annotationid"))))
 	.Execute();
 ```
 Return a list of the ids notes on the "Application" associated with a "PortalUser" entity via associated accounts, and Application entities

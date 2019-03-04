@@ -8,25 +8,25 @@ While the two approaches are different, they have their pros and cons, and prese
 Lets look at a late binding example of fetching an attribute from an account - we are trying to find which of several phone numbers might be available (because your users are never consistent about which phone number field they put data into, are they?)
 
 ```C#
-    var telno = string.Empty;
-	var cols = new ColumnSet("telephone1", "telephone2", "mobilephone");    // 1)
+var telno = string.Empty;
+var cols = new ColumnSet("telephone1", "telephone2", "mobilephone");    // 1)
 
-	var result = orgService.Retrieve("account", account1.Id, cols);
-	if (result != null)                                                     // 2)
+var result = orgService.Retrieve("account", account1.Id, cols);
+if (result != null)                                                     // 2)
+{
+	if (result.Contains("telephone1"))                              // 3)
 	{
-		if (result.Contains("telephone1"))                              // 3)
-		{
-			telno = result.GetAttributeValue<string>("telephone1"); // 4)
-		}
-		else if (result.Contains("telephone2"))
-		{
-			telno = result.GetAttributeValue<string>("telephone");
-		}
-		else if (result.Contains("mobilephone"))
-		{
-			telno = result.GetAttributeValue<string>("mobilephone");
-		}
+		telno = result.GetAttributeValue<string>("telephone1"); // 4)
 	}
+	else if (result.Contains("telephone2"))
+	{
+		telno = result.GetAttributeValue<string>("telephone");
+	}
+	else if (result.Contains("mobilephone"))
+	{
+		telno = result.GetAttributeValue<string>("mobilephone");
+	}
+}
 ```
 
 A few points about this: -
@@ -55,14 +55,13 @@ The FluentCRM approach is to try to make sure we only specify the attribute name
 How do we do that? A bit of magic with Generics, and this gives us the Fluent CRM version: -
 
 ```C#
-	var telno = string.Empty;
-	var name = string.Empty;
+var telno = string.Empty;
+var name = string.Empty;
 
-	FluentAccount.Account(account1.Id, context.GetOrganizationService())                     // 1)
-		.UseAttribute((string n) => name = n, "name")                                    // 2)
-		.UseAttribute((string t) => telno = t, "telephone1", "telephone2","mobilephone") // 3)
-		.Execute();                                                                      // 4)
-
+FluentAccount.Account(account1.Id, context.GetOrganizationService())                     // 1)
+	.UseAttribute((string n) => name = n, "name")                                    // 2)
+	.UseAttribute((string t) => telno = t, "telephone1", "telephone2","mobilephone") // 3)
+	.Execute();                                                                      // 4)
 ```
 
 Notice how little clutter there is here - it's easier to write, minimal scope for errors and is easier to comprehend (I hope!)
@@ -85,27 +84,27 @@ The Execute() call is always the end of the chain. It does not return a value.
 ## Early Binding?
 
 So why is this better? Why can't we just use LINQ and early binding. Wouldn't this be better?
-The issues with early binding are widely recognised - sometimes it can be the right solution, but it does couple your code closely to a particular CRM customization, and it will give you a very large early binding file to deal with (20MB and rising for an out of the box implementation). There are tools to only generate bindings for entities that you want, but these bindings will still be a considerable size, and the whole process adds more complexity.
+The issues with early binding are widely recognised - sometimes it can be the right solution, but it does couple your code closely to a particular CRM customization, and it will give you a very large early binding file to deal with (20MB and rising for an out of the box implementation). There are tools to only generate bindings for entities that you want, but these bindings will still be a considerable size, and the whole process adds more complexity to your solution.
 
-And even with early binding, there is still clutter and complexity: -
+And even with early binding, there is still clutter and lack of simplicity: -
 
 ```C#
-	var telno = string.Empty;
-	var name = string.Empty;
+var telno = string.Empty;
+var name = string.Empty;
 
-	using (var ctx = new DynamicsLinq.OrgServiceContext(context.GetOrganizationService()))
+using (var ctx = new DynamicsLinq.OrgServiceContext(context.GetOrganizationService()))
+{
+	var result = from a in ctx.AccountSet
+		where account1.Id == a.Id
+		select new {a.Name, a.Telephone1, a.Telephone2, a.Address1_Telephone1};
+
+	var account = result.FirstOrDefault();
+	if (account != null)
 	{
-		var result = from a in ctx.AccountSet
-			where account1.Id == a.Id
-			select new {a.Name, a.Telephone1, a.Telephone2, a.Address1_Telephone1};
-
-		var account = result.FirstOrDefault();
-		if (account != null)
-		{
-			name = account.Name;
-			telno = account.Telephone1 ?? account.Telephone2 ?? account.Address1_Telephone1;
-		}
+		name = account.Name;
+		telno = account.Telephone1 ?? account.Telephone2 ?? account.Address1_Telephone1;
 	}
+}
 ```
 
 A bit better than late binding, but notice that you are still adding multiple references to the Attribute names - but at least early binding will stop us from misspellings and typos, so some improvement - but at a cost of all the overheads of EB.

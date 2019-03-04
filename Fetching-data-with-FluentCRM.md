@@ -9,14 +9,14 @@ Lets look at a late binding example of fetching an attribute from an account - w
 
 ```C#
     var telno = string.Empty;
-	var cols = new ColumnSet("telephone1", "telephone2", "mobilephone");  // 1)
+	var cols = new ColumnSet("telephone1", "telephone2", "mobilephone");    // 1)
 
 	var result = orgService.Retrieve("account", account1.Id, cols);
-	if (result != null)                                                   // 2)
+	if (result != null)                                                     // 2)
 	{
-		if (result.Contains("telephone1"))                                // 3)
+		if (result.Contains("telephone1"))                              // 3)
 		{
-			telno = result.GetAttributeValue<string>("telephone1");       // 4)
+			telno = result.GetAttributeValue<string>("telephone1"); // 4)
 		}
 		else if (result.Contains("telephone2"))
 		{
@@ -58,10 +58,10 @@ How do we do that? A bit of magic with Generics, and this gives us the Fluent CR
 	var telno = string.Empty;
 	var name = string.Empty;
 
-	FluentAccount.Account(account1.Id, context.GetOrganizationService())                   // 1)
-		.UseAttribute((string n) => name = n, "name")                                      // 2)
-		.UseAttribute((string t) => telno = t, "telephone1", "telephone2","mobilephone")   // 3)
-		.Execute();                                                                        // 4)
+	FluentAccount.Account(account1.Id, context.GetOrganizationService())                     // 1)
+		.UseAttribute((string n) => name = n, "name")                                    // 2)
+		.UseAttribute((string t) => telno = t, "telephone1", "telephone2","mobilephone") // 3)
+		.Execute();                                                                      // 4)
 
 ```
 

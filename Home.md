@@ -55,9 +55,9 @@ This adds a clause to extract a phone number from either the "mobilephone" or "t
 FluentContact.Contact(contact.Id,  service)
            .UseAttribute( (string e) => myStruct.emailAddress = e, "emailaddress1")
            .UseAttribute<string>( num =>  myStruct.phoneNumber =  num, "mobilephone", "telephone1" )
-           .WeakExtractEntity(
-                    con => myStruct.name = myStruct.contactName =
-                        string.Join(" ", con.Attributes.firstname, con.Attributes.lastname),
+           .WseEntity(
+                    contact => myStruct.name = myStruct.contactName =
+                        string.Join(" ", contact.Attributes.firstname, contact.Attributes.lastname),
                     "firstname", "lastname")
            .Execute();
 ```

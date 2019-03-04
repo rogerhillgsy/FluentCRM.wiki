@@ -2,6 +2,8 @@
 
 [[About Me]]
 
+[[Table of Contents]]
+
 This project provides a Fluent-style interface to Micorosft Dynamics CRM using the Microsoft.Xrm.Sdk web interface.
 
 This project arose from the frustrations of writing code that worked with the existing SDK interface and then dealing with various issues that arose from this: -

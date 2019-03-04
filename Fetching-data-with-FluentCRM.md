@@ -49,9 +49,9 @@ Now we are in a position to actually do something with our telephone number.
 Did you spot the "deliberate" mistake here? 
 Look at where we extract "telephone2" value. We've made a typo in the attribute name. We won't even find out there's a problem until we run this against an account that has a telephone2 value, but not a telephone1.
 
-##FluentCRM approcah.
+## FluentCRM approcah.
 
-The FluentCRM approach is to try to make sure we only specify the attribute name once, and to get rid of the clutter and bolierplate, which is going to be pretty much the same every time.
+The FluentCRM approach is to try to make sure we only specify the attribute name once, and to get rid of the clutter and bolierplate, (which is going to be pretty much the same every time).
 How do we do that? A bit of magic with Generics, and this gives us the Fluent CRM version: -
 
 ```C#
@@ -68,21 +68,21 @@ How do we do that? A bit of magic with Generics, and this gives us the Fluent CR
 Notice how little clutter there is here - it's easier to write, minimal scope for errors and is easier to comprehend (I hope!)
 
 1) Start by selecting the account we want - in this case we do it by the Id, but we will look at options for selecting records by attribute values later.
-   We specify the IOrganizationService here, but if all of your code uses the same orgservice, there is the option to just set thisonce, and then forget about it.
+   We specify the IOrganizationService here, but if all of your code uses the same orgservice, there is the option to just set this once, and then forget about it.
    Less clutter == good!
 
 2) Now we want to make use of an attribute - so we specify the attribute logical name *once* and **once only** and then say what we want to do with it.  
-Most of the time we just want to extract the value and do something with it - usually feed it into some kind of DTO.
-If the attribute doesn't exist or the type is not what we expect, we **will** get a runtime error.  
+Most of the time we just want to extract the value and do something with it - usually feed it into some kind of DTO.  
+Note that if the attribute doesn't exist or the type is not what we expect, we **will** get a runtime error.  
 If the attribute is null, or not present in the entity then the closure will not be called, and nothing will happen. Usually this is the *right thing*(tm) to happen.
 
-3) We can specify more than one attribute. What this means is that we will call the closure **once** (and only **once**) with the first attribute we findd that is not null.  
+3) We can specify more than one attribute. What this means is that however many attributes we specify, we will call the closure **once** (and only **once**) with the first attribute we find that is not null.  
 In this case we are trying to find a phone number for this account, but the users have been a bit sloppy about which phone number they fill in (that never happens to you, does it?)
 
-4) Up to this point in the call chain nothing has actually happened - much like LINQ, nothing we don't actually go out to the server until we call Execute(). This crystallizes everything we have set up so far, makes the call to the server to pull back the columns we need and then call the closures we have set up (**provided** that there is a vaule available to call the closure with)  
+4) Up to this point in the call chain nothing has actually happened - much like LINQ, we don't actually go out to the server until we call Execute(). This crystallizes everything we have set up so far, makes the call to the server to pull back the columns we need and then call the closures we have set up (**provided** that there is a value available to call the closure with)  
 The Execute() call is always the end of the chain. It does not return a value.
 
-#Early Binding?
+## Early Binding?
 
 So why is this better? Why can't we just use LINQ and early binding. Wouldn't this be better?
 The issues with early binding are widely recognised - sometimes it can be the right solution, but it does couple your code closely to a particular CRM customization, and it will give you a very large early binding file to deal with (20MB and rising for an out of the box implementation). There are tools to only generate bindings for entities that you want, but these bindings will still be a considerable size, and the whole process adds more complexity.
@@ -109,7 +109,7 @@ And even with early binding, there is still clutter and complexity: -
 ```
 
 A bit better than late binding, but notice that you are still adding multiple references to the Attribute names - but at least early binding will stop us from misspellings and typos, so some improvement - but at a cost of all the overheads of EB.
-There's still a log of clutter, testing for nulls and this isn't actually doing what you expect - it doesn't deal with empty strings and null values corretly.
+There's still a lot of clutter, testing for nulls and this isn't actually doing what you expect - it doesn't deal with empty strings and null values corretly.
 
 
 

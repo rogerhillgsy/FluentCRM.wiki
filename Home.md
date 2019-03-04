@@ -8,7 +8,8 @@ This project arose from the frustrations of writing code that worked with the ex
 
 1) A programming model where we have to specify the names of the attributes we want to retreive, and then having to check that they have actually been retrieved (and are not null) and dealing with the issues and potential errors around this. 
 Having to specify the attribute name in one or more places means we have the same information in multiple places, leading to mismatches and errors.
-On top of this all of the boilerplate code around retrieving attributes and then checking for null is very standard (but frustratingly error prone) The aim was to elimitate this code, so removing a common soure of error in CRM programming
+On top of this all of the boilerplate code around retrieving attributes and then checking for null is very standard (but frustratingly error prone) The aim was to elimitate this code, so removing a common soure of error in CRM programming.  
+[[Fetching data with FluentCRM]]
    
 2) The issues around what I call "phantom" updates to CRM attributes, where poorly written client updates an attribute with its existing value and writes it back to the CRM server.  
 This raises issues with clutter in the audit log, but more importantly can lead to workflows and plugins running even when there has been no change to an attribute. (Plugins and worflows run on "update" to an attribute, which does not necessarily mean that the attribute has"changed". A subtle point that is not always understood by every CRM developer)

@@ -31,9 +31,9 @@ On large entities this can mean literally hundreds of attributes being read unne
 A taste of Fluent: -
 
 ```C#
- FluentContact.Contact(contact.Id,  orgService)
-               .UseAttribute( (string e) => myStruct.emailAddress = e, "emailaddress1")
-               .Execute();
+FluentContact.Contact(contact.Id,  orgService)
+          .UseAttribute( (string e) => myStruct.emailAddress = e, "emailaddress1")
+          .Execute();
 ```
 
 This fetches a contact by its ID, and if found it will call the closure to set myStruct.emailAddress to the value.
@@ -41,38 +41,38 @@ Note that you have to only specify the attribute name once. Only this attribute 
 Also observe that nothing happens before the final "Execute()". (much in the same way as LINQ does nothing till you try to use the results of the query)
 
 ```C#
- FluentContact.Contact(contact.Id,  service)
-                .UseAttribute( (string e) => myStruct.emailAddress = e, "emailaddress1")
-                .UseAttribute<string>( num =>  myStruct.phoneNumber =  num, "mobilephone", "telephone1" )
-                .Execute();
+FluentContact.Contact(contact.Id,  service)
+           .UseAttribute( (string e) => myStruct.emailAddress = e, "emailaddress1")
+           .UseAttribute<string>( num =>  myStruct.phoneNumber =  num, "mobilephone", "telephone1" )
+           .Execute();
 ```
 
 This adds a clause to extract a phone number from either the "mobilephone" or "telephone1" fields (checking in the specified order for a field that is not empty and then calling the closure only once with the found value. If no value is found then the closure will not be called)
 
 ```C#
 FluentContact.Contact(contact.Id,  service)
-                .UseAttribute( (string e) => myStruct.emailAddress = e, "emailaddress1")
-                .UseAttribute<string>( num =>  myStruct.phoneNumber =  num, "mobilephone", "telephone1" )
-                .WeakExtractEntity(
+           .UseAttribute( (string e) => myStruct.emailAddress = e, "emailaddress1")
+           .UseAttribute<string>( num =>  myStruct.phoneNumber =  num, "mobilephone", "telephone1" )
+           .WeakExtractEntity(
                     con => myStruct.name = myStruct.contactName =
                         string.Join(" ", con.Attributes.firstname, con.Attributes.lastname),
                     "firstname", "lastname")
-                .Execute();
+           .Execute();
 ```
 
 Adds a WeakExtractEntity clause. This will call the closue with an "entity" fetched with the listed attributes.
 
 Another example with multiple levels of join
 ```C#
-            var permittedImageIds = new List<Guid>();
+ var permittedImageIds = new List<Guid>();
 
-            // Add Application attachments
-            FluentPortalUser.PortalUser(userid, CRMObjectSingleton.ztCRM.Service)
-                .Trace(s => Debug.WriteLine(s))
-                .Join<FluentAccount>(c =>
-                    c.Join<FluentApplication>(a =>
-                        a.Join<FluentAnnotation>(
-                            an => an.WeakExtract((Guid noteId) => permittedImageIds.Add(noteId), "annotationid"))))
-                .Execute();
+// Add Application attachments
+FluentPortalUser.PortalUser(userid, CRMObjectSingleton.ztCRM.Service)
+	.Trace(s => Debug.WriteLine(s))
+	.Join<FluentAccount>(c =>
+		c.Join<FluentApplication>(a =>
+			a.Join<FluentAnnotation>(
+				an => an.WeakExtract((Guid noteId) => permittedImageIds.Add(noteId), "annotationid"))))
+	.Execute();
 ```
 Return a list of the ids notes on the "Application" associated with a "PortalUser" entity via associated accounts, and Application entities

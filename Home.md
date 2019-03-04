@@ -23,10 +23,12 @@ This raises issues with clutter in the audit log, but more importantly can lead 
 On large entities this can mean literally hundreds of attributes being read unnecessarily, with a predictable effect on your CRM server.
 
 5) I wanted to design a library that could be easily extended to cover the multiple different custom entity types found in a CRM installation.
+[[Extending FluentCRM]]
 
 6) Another problem I was trying to address: have you ever been asked to return a phone number from CRM, and the requirement says use the work number, or if that is missing use the mobile number. Oh and lets throw in the home number just in case the first two are missing? I had that problem, so FluentCRM can help there too.
 
 7) Then I started thinking about how to do joins...
+[[Joins]]
 
 A taste of Fluent: -
 

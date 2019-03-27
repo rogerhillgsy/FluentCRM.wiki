@@ -52,17 +52,18 @@ FluentContact.Contact(contact.Id,  service)
 This adds a clause to extract a phone number from either the "mobilephone" or "telephone1" fields (checking in the specified order for a field that is not empty and then calling the closure only once with the found value. If no value is found then the closure will not be called)
 
 ```C#
-FluentContact.Contact(contact.Id,  service)
-           .UseAttribute( (string e) => myStruct.emailAddress = e, "emailaddress1")
-           .UseAttribute<string>( num =>  myStruct.phoneNumber =  num, "mobilephone", "telephone1" )
-           .WseEntity(
-                    contact => myStruct.name = myStruct.contactName =
-                        string.Join(" ", contact.Attributes.firstname, contact.Attributes.lastname),
-                    "firstname", "lastname")
-           .Execute();
+FluentContact.Contact(contact1.Id, service)
+    .UseAttribute((string e) => myStruct.emailAddress = e, "emailaddress1")
+    .UseAttribute<string>(num => myStruct.phoneNumber = num, "mobilephone", "telephone1")
+    .UseEntity((EntityWrapper contact) =>
+        {
+             myStruct.name = string.Join(" ", contact["firstname"], contact["lastname"]);
+        },
+        "firstname", "lastname")
+.Execute();
 ```
 
-Adds a WeakExtractEntity clause. This will call the closue with an "entity" fetched with the listed attributes.
+Adds a UseEntity clause. This will call the closue with an "entity" fetched with the listed attributes.
 
 Another example with multiple levels of join
 ```C#

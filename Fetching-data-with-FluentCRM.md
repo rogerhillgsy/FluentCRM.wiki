@@ -51,7 +51,7 @@ Look at where we extract "telephone2" value. We've made a typo in the attribute 
 
 ## FluentCRM approcah.
 
-The FluentCRM approach is to try to make sure we only specify the attribute name once, and to get rid of the clutter and bolierplate, (which is going to be pretty much the same every time).
+The FluentCRM approach is to try to make sure we only specify the attribute name once, and to get rid of the clutter and boilerplate, (which is going to be pretty much the same every time).
 How do we do that? A bit of magic with Generics, and this gives us the Fluent CRM version: -
 
 ```C#

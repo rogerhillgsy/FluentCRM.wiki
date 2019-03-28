@@ -20,6 +20,13 @@ There are two extensions scenarios that are considered here:
 
 ### Adding custom CRM entity support
 
+The FluentCRM approach to extending the model to support different entities is straightforward: all supported FluentCRM entities are direct or indirect subclasses of FluentCRM.
+
+There are some requirements on what has to be in the sub-class, but a code snippet has been defined to simplify this process as described here: -  [[Extending FluentCRM]]
+
+For non-standard scenarios the following extension points are available: -
+zzzzzz
+
 ### Adding support for relationships and joins.
 
 FluentCRM provides supports for joining through relationships between entities.

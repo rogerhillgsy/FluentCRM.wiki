@@ -6,6 +6,7 @@
 - [[Extending the FluentCRM interface]]
 - [[Joins]]
 - [[FluentCRM set operations]]
+- [[Future development of FluentCRM]]
 
 # Reference Guide
 

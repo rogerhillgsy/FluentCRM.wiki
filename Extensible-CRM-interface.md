@@ -25,7 +25,8 @@ The FluentCRM approach to extending the model to support different entities is s
 There are some requirements on what has to be in the sub-class, but a code snippet has been defined to simplify this process as described here: -  [[Extending FluentCRM]]
 
 For non-standard scenarios the following extension points are available: -
-zzzzzz
+
+[[FluentCRM entity subclass]]
 
 ### Adding support for relationships and joins.
 
@@ -63,7 +64,7 @@ Note that FluentCRM takes care of all the issues around Aliasing, etc.
 
 All this is fine, but what if we want to join from the account to the Primary contact of the account - the standard join just returns the set of contacts that have the account as parent.
 
-The FluentCRM solution to this is to subclass FluentContact, and re-work the definition of the join so that we can wirte the following to join down to the primary contact: -
+The FluentCRM solution to this is to subclass FluentContact, and re-work the definition of the join so that we can write the following to join down to the primary contact: -
 
 ```C#
 FluentAccount.Account(account1.Id)

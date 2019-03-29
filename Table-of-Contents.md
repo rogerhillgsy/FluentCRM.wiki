@@ -3,7 +3,7 @@
 ## Overview
 - [[Fetching data with FluentCRM]]
 - [[Updating data with FluentCRM]]
-- [[Extensible CRM interface]]
+- [[Extending the FluentCRM interface]]
 - [[Joins]]
 - [[FluentCRM set operations]]
 

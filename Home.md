@@ -1,7 +1,5 @@
 # FluentCRM
 
-[[About Me]]
-
 [[Table of Contents]]
 
 This project provides a Fluent-style interface to Microsoft Dynamics CRM using the Microsoft.Xrm.Sdk web interface.
@@ -79,3 +77,5 @@ FluentPortalUser.PortalUser(userid, CRMObjectSingleton.ztCRM.Service)
 	.Execute();
 ```
 Return a list of the ids notes on the "Application" associated with a "PortalUser" entity via associated accounts, and Application entities
+
+[[About Me]]

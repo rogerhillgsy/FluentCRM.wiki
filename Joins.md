@@ -71,3 +71,7 @@ The limits on the depth of joins will be the same as in QueryExpression.
 Practical experience shows that 4 or 5 levels works as expected without problems.
 
 ## Additional Join features
+
+There are some additional points to note regarding Joins that may be interesting: -
+
+1. The Outer() function may be used within the join to cause an Outer join to be used (i.e. all records from the right and left side of the join are returned, even if there is no match)

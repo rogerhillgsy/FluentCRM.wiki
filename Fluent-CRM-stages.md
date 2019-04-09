@@ -4,6 +4,7 @@ The processing of a FluentCRM call takes place in the following stages:
 
 1. Select the Entity to operate on
 1. Specify a set of zero or more records of that entity type to operate on.
+1. Specify the connection to CRM
 1. Specify operations on attributes.
 1. Start the previously specified operations executing.
 
@@ -14,7 +15,7 @@ The type of entity to be operated on is specified by selecting a type derived fr
 For example: 
 
 ```C#
-  FluentAccount
+  FluentAccount.
 ```
 
 ## Select records
@@ -24,8 +25,61 @@ Records can be selected in two ways: -
 - By Id
 - By attribute values
 
-To select a record by Id, simply call the appropriate factory method to cr
+To select a record by Id, simply call the appropriate factory method with the ID.
+
+```C#
+  FluentAccount.Account( accountId).
+```
+
+To select a record by attribute, use an Account() factory method without an Id, then a Where() clause, and one of the available conditions.
+
+```C#
+  FluentAccount.Account().Where("name").Equals("Alpine Ski House")
+```
+This selects *all* records with the name "Alpine Ski House". This means that zero or more records may be selected.
+
+## Specify CRM connection
+
+There are two ways to specify the CRM connection - using a global value, or specifying the connection for each call.
+
+To set the global connection value, use the "StaticService" method to set the connection value for all calls to FluentCRM.
+
+```C#
+   IOrganizationService orgService = ....
+   FluentCRM.FluentCRM.StaticService = orgService;
+````
+
+Once this has been done, any call to any subclass of FluentCRM will pick up this global connection value.
+
+```C#
+   IOrganizationService orgService = ....
+   FluentCRM.FluentCRM.StaticService = orgService;
+   FluentAccount.Account().Where("name")... // Uses global connection value
+```
+
+Alternatively, the connection value can be specified explicitly in the factory method.  
+**The specific connection in the factory method always overrrides the global value.**
+
+```C#
+   IOrganizationService orgService = ....
+   FluentAccount.Account(orgService).Where("name")... // Uses specified connection value
+```
 
 ## Specify operations
+
+When we have selected a set of zero or more entity records, we then need to decide what to do with them.
+
+### Reading data
+
+There are two main ways of retrieving data - either just retrieving a single attribute, or retrieving an entity containing a specific set of attributes.
+
+#### Reading a single attribute.
+
+The UseAttribute() function can be used to access the attribute values of any entities that are read.
+
+
+### Updating data
+
+### Creating new records
 
 ## Start the execution of the operations.

@@ -15,8 +15,8 @@
 - [[Selecting the entities]]
 - [[Before each entity]]
 - Entity Operations
-    - [[With Attribute]]
-    - [[With Entity]]
+    - [[Use Attribute]]
+    - [[Use Entity]]
     - [[WeakUpdate]]
     - [[Delete]]
 - [[After Each Entity]]

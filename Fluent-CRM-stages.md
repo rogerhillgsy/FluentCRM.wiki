@@ -100,6 +100,103 @@ The each of these records where "telephone1" is non-null, it will call the closu
 
 ### Updating data
 
+The WeakUpdate() function can be used to update a specific attribute in the selected entity records.
+
+There are two forms: -
+- WeakUpdate( attributeLogicalName, new value)
+- WeakUpdate( attributeLogicalName, closure function)
+
+There are some points to note here: -
+- WeakUpdate will cause the existing value of the attribute to read before attempting the update.
+- If the value will be unchanged, no update to the attribute will be attempted. (This includes attempts to update null with null)
+- Bear in mind that WeakUpdate does nothing till the Execute() method is called. 
+- The effect of using a static value vs a closure needs to be understood.
+  - A static value is caputred from the enclosing context before the Execute() function is called.  
+    The same value will be used to update every selected record.
+  - On the other hand, a closure will be called each time a value is required.  
+    If the set to be updated contains 20 records, the closure will be called 20 times.  
+    The closure can refer to variables captured from the surrounding context. It can also refer to any variables set in earlier closures in the call chain.
+- All closures are called once per record in the set in the order in which they are declared in the Fluent call chain.
+
+Some Examples: -
+```C#
+FluentContact.Contact()
+    .Where("accountidname").Equals("Acme Co")
+    .And
+    .Where("telephone1").IsNull
+    .WeakUpdate("telephone1", "01234 56700" )
+    .Execute();
+```
+This will update the business phone number of all contacts at "Acme Co" to a fixed value (unless they already have a business phone number set)
+
+```C#
+var telephone =string.Empty;
+FluentContact.Contact()
+    .Where("telephone1").IsNull
+    .BeforeEachRecord((e) => telephone = string.Empty)
+    .UseAttribute<string>((t) => telephone = t, "telephone2","telephone3", "mobilephone","address1_telephone1")
+    .WeakUpdate("telephone1", (string n) => telephone )
+    .Execute();
+```
+This will find all contacts where "telephone1" is null.  
+It will then find the first non null attribute out of "telephone2","telephone3", "mobilephone","address1_telephone1" and use it to update the "telephone1" attribute.  
+Note that if none of the telephone attributes are set, the UseAttribute() closure will not be called. This could lead to a situation where "telephone1" is set to a telephone number from the previous record processed.  
+We avoid this with the BeforeEachRecord() call that resets the telephone string to an empty value.
+
+Another approach is to use the "default value" overload of the UseAttribute() method.
+```C#
+var telephone =string.Empty;
+FluentContact.Contact()
+    .Where("telephone1").IsNull
+    .UseAttribute<string>(String.Empty /* Default value */, (t) => telephone = t, "telephone2","telephone3", "mobilephone","address1_telephone1")
+    .WeakUpdate("telephone1", (string n) => telephone )
+    .Execute();
+```
+In this case if none of the four candidate attributes have a non-null value, the closure will be called with the default value instead.
+
 ### Creating new records
 
-## Start the execution of the operations.
+Instead of working with existing records, we also have the option to specify attributes and values to be used to create a new entity record.
+
+```C#
+FluentAccount.Account()
+    .Create(new Dictionary<string, object>
+    {
+        {"name", name},
+        {"telephone1", "123456789" },
+        {"mobilephone", "445670234" },
+    })
+    .Execute();
+```
+This will create a new account record with the given attributes.
+What if you want to know the ID of the new record?
+
+```C#
+var requestRef= Guid.Empty;
+FluentAccount.Account(_orgService)
+    .Create(new Dictionary<string, object>
+    {
+        {"name", name},
+        {"telephone1", "123456789" },
+        {"mobilephone", "445670234" },
+    })
+    .Id((id) => requestRef = id)
+    .Create( new Dictionary<string, object>
+    {
+        {"address1_city", "New York"}
+    })
+    .Execute();
+```
+This also shows that you can add multiple Create() calls to the chain if your application requires that.
+Note that nothing is created until Execute() is called.  
+The Create() function cannot be combined with other function such as UseAttribute(), UseEntity and WeakUpdate().
+
+## Start the execution of the Microsoft SDK CRM operations.
+All of these FluentCRM call chanins have to end in a call to Execute().  
+Forgetting this is one of the most common ways in which errors can be introducted into FluentCRM.  
+
+Remember that nothing will happen until Execute() is invoked.
+This does allow you to build up an arbitarily complex call chain to be invoked when you finally invoke Execute().
+
+Calling Execute() more than once on the same FluentCRM object is not supported.
+

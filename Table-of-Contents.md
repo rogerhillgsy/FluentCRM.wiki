@@ -14,7 +14,7 @@
 - [[Specifying the IOrganizationService]]
 - [[Selecting the entity records]]
 - [[Before each entity]]
-- Entity Operations
+- [[Entity Operations]]
     - [[Use Attribute]]
     - [[Use Entity]]
     - [[WeakUpdate]]

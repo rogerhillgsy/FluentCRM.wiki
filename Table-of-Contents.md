@@ -12,7 +12,7 @@
 
 - [[Fluent CRM stages]]
 - [[Specifying the IOrganizationService]]
-- [[Selecting the entities]]
+- [[Selecting the entity records]]
 - [[Before each entity]]
 - Entity Operations
     - [[Use Attribute]]

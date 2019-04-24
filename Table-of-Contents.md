@@ -11,7 +11,7 @@
 # Reference Guide
 
 - [[Fluent CRM stages]]
-- [[Secifying the IOrganizationService]]
+- [[Specifying the IOrganizationService]]
 - [[Selecting the entities]]
 - [[Before each entity]]
 - Entity Operations

@@ -1,6 +1,6 @@
 # FluentCRM
 
-[[Table of Contents]]
+****[[Table of Contents]]****
 
 This project provides a Fluent-style interface to Microsoft Dynamics CRM using the Microsoft.Xrm.Sdk web interface.
 

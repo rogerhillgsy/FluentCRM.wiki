@@ -15,6 +15,7 @@
 - [[Selecting the entity records]]
 - [[Before each entity]]
 - [[Entity Operations]]
+    - [[Creating Records]]
     - [[Use Attribute]]
     - [[Use Entity]]
     - [[WeakUpdate]]

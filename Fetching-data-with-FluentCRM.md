@@ -108,8 +108,7 @@ using (var ctx = new DynamicsLinq.OrgServiceContext(context.GetOrganizationServi
 ```
 
 A bit better than late binding, but notice that you are still adding multiple references to the Attribute names - but at least early binding will stop us from misspellings and typos, so some improvement - but at a cost of all the overheads of EB.
-There's still a lot of clutter, testing for nulls and this isn't actually doing what you expect - it doesn't deal with empty strings and null values corretly.
-
+There's still a lot of clutter, testing for nulls and this isn't actually doing what you expect - it doesn't deal with empty strings and null values correctly.
 
 
 

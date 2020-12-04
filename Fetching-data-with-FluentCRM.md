@@ -72,8 +72,8 @@ Notice how little clutter there is here - it's easier to write, minimal scope fo
 
 2) Now we want to make use of an attribute - so we specify the attribute logical name *once* and **once only** and then say what we want to do with it.  
 Most of the time we just want to extract the value and do something with it - usually feed it into some kind of DTO.  
-Note that if the attribute doesn't exist or the type is not what we expect, we **will** get a runtime error.  
-If the attribute is null, or not present in the entity then the closure will not be called, and nothing will happen. Usually this is the *right thing*(tm) to happen.
+Note that if the attribute name doesn't exist or the type is not what we expect, we **will** get a runtime error.  
+If the attribute is set to null, or not present in the entity then the closure will not be called, and nothing will happen. Usually this is the *right thing*(tm) to happen.
 
 3) We can specify more than one attribute. What this means is that however many attributes we specify, we will call the closure **once** (and only **once**) with the first attribute we find that is not null.  
 In this case we are trying to find a phone number for this account, but the users have been a bit sloppy about which phone number they fill in (that never happens to you, does it?)

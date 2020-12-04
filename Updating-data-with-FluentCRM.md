@@ -10,7 +10,7 @@ Also, because the DTO had no concept of null values, in many cases CRM fields we
 
 I started trying to address this by reading the attribute values before updating, then comparing them to the DTO then adding these to an update entity only when absolutely required.
 Of course, I soon realised that I was writing the same code (and creating the same bugs) over and over again, so I started looking at writing a CRM interface library to automate this process and take the pain out of it.
-I felt that a "fluent" stlye of interface was apropriate, the use of generics could also be leveraged to simplify it, and I also wanted to create something that could be extended to work with different, possibly custom entity types found in CRM.
+I felt that a "fluent" stlye of interface was appropriate, the use of generics could also be leveraged to simplify it, and I also wanted to create something that could be extended to work with different, possibly custom entity types found in CRM.
 
 The final result of this is the FluentCRM nuget package, which can be used to craft a more fluent interface to CRM from within your applications.
 
